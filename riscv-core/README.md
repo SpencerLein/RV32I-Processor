@@ -11,6 +11,7 @@ A custom implementation of a RISC-V RV32I core integrated with a hardare matrix 
 
 ## Project structure
 
+```text
 rtl/
     alu.sv
     regfile.sv
@@ -32,6 +33,9 @@ alu.out
 alu.vcd
 README.md
 LICENSE
+```
+
+---
 
 ### Prerequisites
 
