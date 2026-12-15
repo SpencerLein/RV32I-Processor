@@ -1,0 +1,20 @@
+# Diagram of Instruction Path
+
+                        ======================= DECODER AND CONTROL =======================
+                        ⇑                       |                     |                   |
+                        |                       ⇓                     ⇓                   ⇓
+PC(ADDRESS)->INSTRUCTION MEMORY(FETCH)->REGISTERS(READ VALUES)->ALU(CALCULATE)->DATA MEM(LOAD OR STORE)
+                                                ⇑                                          |
+                                                |__________________________________________|
+                                                            Write Result Back
+
+## Overview
+
+Every instruction follows this path. For example, take 3 registers x3, x1, and x2, which are stored in memory as 32-bit number.
+This instruction then follows the 5 paths:
+
+1. Fetch: The PC holds the instructions address, and the instruction memory returns the 32 bits.
+2. Decode: The bits are then split/decoded into fields where they are then added by reading x1 and x2 to write x3.
+3. Read: The register file then outputs the values stored in x1 and x2.
+4. Execute: The ALU adds the two values.
+5. Write Back: The add stage skips data memory, meaning the sum goes into x3 on the next clock edge, and the PC becomes PC + 4 (starting 4 addresses later) since an RV32I instruction is 32 bits, which is 4 bytes.
