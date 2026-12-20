@@ -25,11 +25,11 @@ module immgen_tb;
         
         //negative cases
         check(32'hFF80A283, 32'hFFFFFFF8);  // lw  x5, -8(x1)      I-type, negative
-check(32'hFE50AC23, 32'hFFFFFFF8);  // sw  x5, -8(x1)      S-type, negative
-check(32'hFE000CE3, 32'hFFFFFFF8);  // beq x0, x0, -8      B-type, negative
-check(32'hFF9FF06F, 32'hFFFFFFF8);  // jal x0, -8          J-type, negative
-check(32'hFFFFF0B7, 32'hFFFFF000);  // lui x1, 0xFFFFF     U-type, top bit set
-check(32'h12345097, 32'h12345000);  // auipc x1, 0x12345   the other U-type opcode
+        check(32'hFE50AC23, 32'hFFFFFFF8);  // sw  x5, -8(x1)      S-type, negative
+        check(32'hFE000CE3, 32'hFFFFFFF8);  // beq x0, x0, -8      B-type, negative
+        check(32'hFF9FF06F, 32'hFFFFFFF8);  // jal x0, -8          J-type, negative
+        check(32'hFFFFF0B7, 32'hFFFFF000);  // lui x1, 0xFFFFF     U-type, top bit set
+        check(32'h12345097, 32'h12345000);  // auipc x1, 0x12345   the other U-type opcode
         $display("done, %0d errors", errors);
         $finish;
   end
