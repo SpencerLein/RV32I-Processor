@@ -12,27 +12,10 @@ A custom implementation of a RISC-V RV32I core integrated with a hardare matrix 
 ## Project structure
 
 ```text
-build/
-    alu.out
-    alu.vcd
-    decoder.out
-    decoder.vcd
-    dmem.out
-    dmem.vcd
-    fetch.out
-    immem.vcd
-    immgen.out
-    pc.out
-    regfile.out
-    regfile.vcd
-    rv32i_top.out
-    rv32i_top.vcd
 docs/
     bug_report.md
     How it works
     testbench.md
-MakeFile/
-
 rtl/
     alu.sv
     decoder.sv
@@ -77,9 +60,6 @@ Ensure that you have **Icarus Verilog** and **GTKWave** installed and added to y
 
    ```bash
     gtkwave rv32i_top.vcd
-
-
-### ONGOING CHANGES AND IMPLEMENTATION NOT READY FOR USER
 
 <!--
 1. To run logic synthesis and export a structural netlist using YoWASP yosys via `python`:
