@@ -12,25 +12,49 @@ A custom implementation of a RISC-V RV32I core integrated with a hardare matrix 
 ## Project structure
 
 ```text
+build/
+    alu.out
+    alu.vcd
+    decoder.out
+    decoder.vcd
+    dmem.out
+    dmem.vcd
+    fetch.out
+    immem.vcd
+    immgen.out
+    pc.out
+    regfile.out
+    regfile.vcd
+    rv32i_top.out
+    rv32i_top.vcd
+docs/
+    bug_report.md
+    How it works
+    testbench.md
+MakeFile/
+
 rtl/
     alu.sv
+    decoder.sv
+    dmem.sv
+    imem.sv
+    immgen.sv
+    pc.sv
     regfile.sv
-tb/
-    alu_tb.sv
-    regfile_tb.sv
+    rv32i_top.sv
 scripts/
 
 sw/
-
-docs/
-    How it works
-    testbench.md
-synth/
-    constraints.sdc
-    synth.ys
+    program.hex
+tb/
+    alu_tb.sv
+    decoder_tb.sv
+    dmem_tb.sv
+    fetch_tb.sv
+    immgen_tb.sv
+    regfile_tb.sv
+    rv32i_top_tb.sv
 .gitignore
-alu.out
-alu.vcd
 README.md
 LICENSE
 ```
@@ -46,23 +70,19 @@ Ensure that you have **Icarus Verilog** and **GTKWave** installed and added to y
 1. Compile the RTL and testbench using `iverilog`:
 
    ```bash
-    iverilog -g2012 -o alu.out rtl\alu.sv tb\alu_tb.sv
-    vvp alu.out
+    iverilog -g2012 -o rv32i_top.out rtl\alu.sv rtl\regfile.sv rtl\immgen.sv rtl\pc.sv rtl\imem.sv rtl\decoder.sv rtl\dmem.sv rtl\rv32i_top.sv tb\rv32i_top_tb.sv
+    vvp rv32i_top.out
 
 2. Execute compiled simulation via `vvp` to generate VCD waveform:
 
    ```bash
-    gtkwave alu.vcd
+    gtkwave rv32i_top.vcd
 
 
 ### ONGOING CHANGES AND IMPLEMENTATION NOT READY FOR USER
 
-<!-- 3. Open waveform in GTKWave to inspect signals:
-
-   ```bash
-    gtkwave sim\tb_rv32i_top.vcd
-
-4. To run logic synthesis and export a structural netlist using YoWASP yosys via `python`:
+<!--
+1. To run logic synthesis and export a structural netlist using YoWASP yosys via `python`:
 
     ```bash
     yowasp yosys -s synth.ys
@@ -76,5 +96,5 @@ Ensure that you have **Icarus Verilog** and **GTKWave** installed and added to y
 
 ## Limitations
 
-* Completed: ALU design and testbench have been verified through simulation.
-* Current Progress: Currently working on the register file `riscv-core/rtl/regfile.sv` along with its testbench.
+* Completed: created a single-cycle datapath, not yet 5-staged
+* Current Progress: Currently working on pipeling registers, forwarding/hazard units, branch/jump.
