@@ -1,7 +1,7 @@
 module decoder (
   input  logic [31:0] inst,
   output logic        reg_write, mem_write, alu_src, mem_to_reg,
-  output logic        branch, jal, jalr, link, lui, auipc,
+  output logic        branch, jal, jalr, link, lui, auipc, halt,
   output logic [3:0]  alu_op
 );
   logic [6:0] opcode;
@@ -16,7 +16,7 @@ module decoder (
     reg_write = 1'b0; mem_write = 1'b0;
     alu_src = 1'b0; mem_to_reg = 1'b0; alu_op = 4'd0;
     branch = 1'b0; jal = 1'b0; jalr = 1'b0; link = 1'b0;
-    lui = 1'b0; auipc = 1'b0;
+    lui = 1'b0; auipc = 1'b0; halt = 1'b0;
 
     case (opcode)
       7'b0110011: begin                       // R-type
@@ -78,6 +78,10 @@ module decoder (
       7'b0010111: begin                       // auipc
         reg_write = 1'b1;
         auipc     = 1'b1;
+      end
+      7'b0001111: ;                           // fence: NOP
+      7'b1110011: begin                       // ecall, ebreak: stop the core
+        halt = 1'b1;
       end
       default: ;
     endcase

@@ -5,7 +5,7 @@ module rv32i_top(
     logic [31:0] inst, imm, rs1_data, rs2_data;
     logic [31:0] alu_b, alu_y, mem_data, wb_data;
     logic        reg_write, mem_write, alu_src, mem_to_reg;
-    logic        branch, jal, jalr, link, taken, lui, auipc;
+    logic        branch, jal, jalr, link, taken, lui, auipc, halt;
     logic [3:0]  alu_op;
 
     // fetch
@@ -16,7 +16,7 @@ module rv32i_top(
     // decode
     decoder u_decoder(.inst(inst), .reg_write(reg_write), .mem_write(mem_write),
                       .alu_src(alu_src), .mem_to_reg(mem_to_reg),
-                      .branch(branch), .jal(jal), .jalr(jalr), .link(link), .lui(lui), .auipc(auipc),
+                      .branch(branch), .jal(jal), .jalr(jalr), .link(link), .lui(lui), .auipc(auipc), .halt(halt),
                       .alu_op(alu_op));
     
     immgen  u_immgen(.inst(inst), .imm(imm));
@@ -42,6 +42,7 @@ module rv32i_top(
     always_comb begin
         if (jalr)              pc_next = {alu_y[31:1], 1'b0}; // rs1 + imm, bit 0 cleared
         else if (jal || taken) pc_next = pc_target;        // PC-relative
+        else if (halt)         pc_next = pc_out;
         else                   pc_next = pc_plus4;
     end
 

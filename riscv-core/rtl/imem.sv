@@ -1,4 +1,4 @@
-module imem(
+module imem (
     //pc address
     input logic [31:0] addr,
     //32-bit instruction at addr
