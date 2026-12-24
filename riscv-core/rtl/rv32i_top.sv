@@ -32,7 +32,7 @@ module rv32i_top(
                       .branch(branch), .taken(taken));
 
     // memory
-    dmem u_dmem(.clk(clk), .mem_write(mem_write), .addr(alu_y),
+    dmem u_dmem(.clk(clk), .mem_write(mem_write), .funct3(inst[14:12]), .addr(alu_y),
                 .write_data(rs2_data), .read_data(mem_data));
 
     // next PC
