@@ -6,9 +6,9 @@ A RISC-V RV32I core written from scratch in SystemVerilog. It will be connected 
 
 | Milestone | Status |
 | --- | --- |
-| Single-cycle RV32I core | 37 of 40 instructions |
-| `fence`, `ecall`, `ebreak` | Next |
-| Official `riscv-tests` | Planned |
+| Single-cycle RV32I core | Done: 37 computational, memory and control-flow instructions |
+| `fence`, `ecall`, `ebreak` | Basic: `fence` is a no-op, `ecall` and `ebreak` halt the core |
+| Official `riscv-tests` | Next |
 | Memory-mapped accelerator integration | Planned |
 | Software vs. hardware matmul benchmark | Planned |
 | 5-stage pipeline with forwarding and hazard detection | Planned |
@@ -24,13 +24,13 @@ PC -> Instruction Memory -> Decoder / Register File -> ALU -> Data Memory -> Wri
 | Module | Purpose |
 | --- | --- |
 | `pc.sv` | Program counter with synchronous reset |
-| `imem.sv` | 64-word instruction memory, loaded from `sw/program.hex` |
+| `imem.sv` | 16 KB (4096-word) instruction memory, loaded from `sw/program.hex` |
 | `decoder.sv` | Generates control signals from the opcode, `funct3` and `inst[30]` |
 | `immgen.sv` | Builds I, S, B, U and J immediates |
 | `regfile.sv` | 32 x 32-bit registers, two read ports, `x0` is fixed at zero |
 | `alu.sv` | Add, subtract, logic, shifts, signed and unsigned conditions |
 | `branch_u.sv` | Evaluates all six branch conditions |
-| `dmem.sv` | 64-word data memory with byte enables and load extension |
+| `dmem.sv` | 16 KB (4096-word) data memory with byte enables and load extension |
 | `rv32i_top.sv` | Connects the datapath, next-PC logic and write-back mux |
 
 ## Supported instructions
@@ -44,6 +44,7 @@ PC -> Instruction Memory -> Decoder / Register File -> ALU -> Data Memory -> Wri
 | Stores | `sb sh sw` |
 | Branches | `beq bne blt bge bltu bgeu` |
 | Jumps | `jal jalr` |
+| System and fence | `fence` (no-op), `ecall ebreak` (halt the core) |
 
 ## Running the tests
 
@@ -81,15 +82,16 @@ Testbenches are self-checking and print any mismatch.
 | `regfile_tb` | Writes, reads and write enable |
 | `dmem_tb` | Byte, halfword and word access, sign extension, neighboring bytes preserved |
 | `fetch_tb` | PC sequencing and instruction fetch |
-| `rv32i_top_tb` | Short program using ALU, load and store instructions |
+| `rv32i_top_tb` | Short program using ALU, load, store and `fence` instructions, and halting at `ebreak` |
 | `lui_tb` | `lui` and `auipc` program (copy `sw/lui.hex` over `sw/program.hex` first) |
+| `branch_tb` | Full-core program covering all six branches taken and not taken, a loop, and a `jal`/`jalr` function call (copy `sw/branch.hex` over `sw/program.hex` first) |
 
-Bugs found during processs are found here: [bug_report.md](riscv-core/docs/bug_report.md).
+Bugs found during development are documented here: [bug_report.md](riscv-core/docs/bug_report.md).
 
 ## Limitations
 
-- No `fence`, `ecall` or `ebreak` yet
+- `ecall` and `ebreak` only halt the core: there are no traps, exceptions or CSRs
 - Misaligned loads and stores are not supported
-- Instruction and data memories are 64 words each
+- Instruction and data memories are 16 KB each
 - Not yet run against the official RISC-V tests
-- Branches and jumps do not have a full-core regression test yet
+- `ecall` does not have a full-core test yet
