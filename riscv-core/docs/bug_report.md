@@ -14,3 +14,14 @@
 
 **Bug Message**: `FAIL addr=8: got=00000001 expected=deadbeef`
 
+## 2026-12-24: dmem_tb did not connect funct3
+
+**Bug**: Every load returned `xxxxxxxx` (18 errors).
+
+**Location**: `tb\dmem_tb.sv`, `dmem` instance
+
+**Example**: `FAIL funct3=010 addr=8: got=xxxxxxxx expected=deadbeef`
+
+**Root cause**: `funct3` was added to `dmem` but not connected in the testbench. With it floating, `byte_en` fell to its default of `0000`, so nothing was ever written.
+
+**Fix**: Added `.funct3(funct3)` to the instance. Now compiling with `-Wall`, which warns about floating inputs.
