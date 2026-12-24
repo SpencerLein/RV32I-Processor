@@ -7,11 +7,11 @@ module dmem(
     output logic [31:0] read_data
 );
     //64 words 32 width
-    logic [31:0] mem [0:63];
+    logic [31:0] mem [0:4095];
 
-    logic [5:0]  word;       // which word
+    logic [11:0]  word;       // which word
     logic [4:0]  shift;      // bit position of the byte inside the word: 0, 8, 16, 24
-    assign word  = addr[7:2];
+    assign word  = addr[13:2];
     assign shift = {addr[1:0], 3'b000};
 
     // STORE: pick which bytes to write, and slide the data into position
