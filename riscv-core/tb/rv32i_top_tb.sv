@@ -25,8 +25,14 @@ module rv32i_top_tb();
 
     repeat (8) @(negedge clk);     // let the program run
 
-    // TODO: check_reg for x1 to x5
-    $display("done, %0d errors", errors);
+    check_reg(1, 32'd5);     // addi x1, x0, 5
+    check_reg(2, 32'd7);     // addi x2, x0, 7
+    check_reg(3, 32'd12);    // add  x3, x1, x2
+    check_reg(4, 32'd12);    // sw x3, 0(x0) then lw x4, 0(x0)
+    check_reg(5, 32'd7);     // sub  x5, x4, x1
+
+    if (errors == 0) $display("PASS");
+    else             $display("FAIL: %0d errors", errors);
     $finish;
   end
 endmodule

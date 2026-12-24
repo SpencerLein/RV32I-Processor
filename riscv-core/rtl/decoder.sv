@@ -22,6 +22,11 @@ module decoder (
         reg_write = 1'b1;
         case (funct3)
           3'b000:  alu_op = funct7_5 ? 4'd1 : 4'd0;   // sub or add
+          3'b001:  alu_op = 4'd5;                     // sll
+          3'b010:  alu_op = 4'd8;                     //slt
+          3'b011:  alu_op = 4'd9;                     //sltu
+          3'b100:  alu_op = 4'd4;                     //xor
+          3'b101:  alu_op = funct7_5 ? 4'd7 : 4'd6;   //srl/sra
           3'b111:  alu_op = 4'd2;                     // and
           3'b110:  alu_op = 4'd3;                     // or
           default: alu_op = 4'd0;
@@ -32,6 +37,11 @@ module decoder (
         alu_src   = 1'b1;
         case (funct3)
           3'b000:  alu_op = 4'd0;                     // addi
+          3'b001:  alu_op = 4'd5;                     // slli
+          3'b010:  alu_op = 4'd8;                     //slti
+          3'b011:  alu_op = 4'd9;                     //sltiu
+          3'b100:  alu_op = 4'd4;                     //xori
+          3'b101:  alu_op = funct7_5 ? 4'd7 : 4'd6;   //srli/srai
           3'b111:  alu_op = 4'd2;                     // andi
           3'b110:  alu_op = 4'd3;                     // ori
           default: alu_op = 4'd0;

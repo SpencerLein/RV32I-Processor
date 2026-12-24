@@ -28,7 +28,7 @@ module decoder_tb;
     $dumpfile("decoder.vcd");
     $dumpvars(0, decoder_tb);
 
-    //inst          rw mw as m2r op
+    //inst              rw mw as m2r br j jr l  op
     check(32'h002081B3, 1, 0, 0, 0, 0, 0, 0, 0, 4'd0);   // add
     check(32'h402081B3, 1, 0, 0, 0, 0, 0, 0, 0, 4'd1);   // sub
     check(32'h0020F1B3, 1, 0, 0, 0, 0, 0, 0, 0, 4'd2);   // and
@@ -41,7 +41,26 @@ module decoder_tb;
     check(32'h0080006F, 1, 0, 0, 0, 0, 1, 0, 1, 4'd0);   // jal
     check(32'h00008067, 1, 0, 1, 0, 0, 0, 1, 1, 4'd0);   // jalr
     check(32'h00000000, 0, 0, 0, 0, 0, 0, 0, 0, 4'd0);   // unknown opcode: all off
-  
+    
+    // R-type
+    //                  rw mw as m2r br j jr l  op
+    check(32'h002091B3, 1, 0, 0, 0, 0, 0, 0, 0, 4'd5);   // sll   x3, x1, x2
+    check(32'h0020A1B3, 1, 0, 0, 0, 0, 0, 0, 0, 4'd8);   // slt   x3, x1, x2
+    check(32'h0020B1B3, 1, 0, 0, 0, 0, 0, 0, 0, 4'd9);   // sltu  x3, x1, x2
+    check(32'h0020C1B3, 1, 0, 0, 0, 0, 0, 0, 0, 4'd4);   // xor   x3, x1, x2
+    check(32'h0020D1B3, 1, 0, 0, 0, 0, 0, 0, 0, 4'd6);   // srl   x3, x1, x2
+    check(32'h4020D1B3, 1, 0, 0, 0, 0, 0, 0, 0, 4'd7);   // sra   x3, x1, x2
+
+    // I-type
+    check(32'h00409193, 1, 0, 1, 0, 0, 0, 0, 0, 4'd5);   // slli  x3, x1, 4
+    check(32'hFFF0A193, 1, 0, 1, 0, 0, 0, 0, 0, 4'd8);   // slti  x3, x1, -1
+    check(32'hFFF0B193, 1, 0, 1, 0, 0, 0, 0, 0, 4'd9);   // sltiu x3, x1, -1
+    check(32'hFFF0C193, 1, 0, 1, 0, 0, 0, 0, 0, 4'd4);   // xori  x3, x1, -1
+    check(32'h0040D193, 1, 0, 1, 0, 0, 0, 0, 0, 4'd6);   // srli  x3, x1, 4
+    check(32'h4040D193, 1, 0, 1, 0, 0, 0, 0, 0, 4'd7);   // srai  x3, x1, 4
+    check(32'hFFF0E193, 1, 0, 1, 0, 0, 0, 0, 0, 4'd3);   // ori   x3, x1, -1
+    check(32'hFFF0F193, 1, 0, 1, 0, 0, 0, 0, 0, 4'd2);   // andi  x3, x1, -1
+    check(32'hFFF00093, 1, 0, 1, 0, 0, 0, 0, 0, 4'd0);   // addi  x1, x0, -1 (must not become sub)
 
     $display("done, %0d errors", errors);
     $finish;
